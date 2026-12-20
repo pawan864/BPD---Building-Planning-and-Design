@@ -1,0 +1,383 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    overscroll-behavior: none;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    @apply bg-[#F5F7FB] text-slate-800 antialiased transition-colors duration-300;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html.dark body {
+    @apply bg-[#0B1220] text-slate-100;
+  }
+}
+
+/* Custom scrollbars for technical CAD and blueprint tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Dark mode workspace surface overrides for dashboard/portal pages */
+html.dark main .bg-white {
+  background-color: #111b2e;
+}
+html.dark main .bg-slate-50,
+html.dark main .bg-slate-50\/80,
+html.dark main .bg-slate-50\/50,
+html.dark main .bg-slate-100,
+html.dark main .bg-slate-100\/70 {
+  background-color: #172338;
+}
+html.dark main .border-slate-200,
+html.dark main .border-slate-100 {
+  border-color: #24334d;
+}
+html.dark main .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #24334d;
+}
+html.dark main .text-slate-900,
+html.dark main .text-slate-800,
+html.dark main .text-bpd-navy {
+  color: #f1f5f9;
+}
+html.dark main .text-slate-700,
+html.dark main .text-slate-600 {
+  color: #cbd5e1;
+}
+html.dark main .text-slate-500,
+html.dark main .text-slate-400 {
+  color: #94a3b8;
+}
+html.dark main input,
+html.dark main select,
+html.dark main textarea {
+  color: #f1f5f9;
+  border-color: #2b3c58;
+}
+html.dark main tr:hover,
+html.dark main .hover\:bg-slate-50:hover,
+html.dark main .hover\:bg-slate-50\/80:hover {
+  background-color: #1c2b45;
+}
+
+/* Engineering blueprint grid pattern helper */
+.blueprint-grid {
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+}
+
+.blueprint-grid-dark {
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Hero Building & Planning Animations */
+@keyframes bpd-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scaleY(0.2);
+  }
+  20%, 82% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scaleY(0.95);
+  }
+}
+
+@keyframes bpd-draw-line {
+  0% {
+    stroke-dashoffset: 600;
+    opacity: 0.2;
+  }
+  35%, 80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -600;
+    opacity: 0.2;
+  }
+}
+
+@keyframes bpd-crane-sway {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(28px);
+  }
+}
+
+@keyframes bpd-hoist-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(14px);
+  }
+}
+
+@keyframes bpd-scanline {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(310px);
+    opacity: 0;
+  }
+}
+
+@keyframes bpd-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes bpd-float-delayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes bpd-window-glow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes bpd-cloud-drift {
+  0% {
+    transform: translateX(-20px);
+  }
+  50% {
+    transform: translateX(22px);
+  }
+  100% {
+    transform: translateX(-20px);
+  }
+}
+
+@keyframes bpd-progress-bar {
+  0% {
+    width: 12%;
+  }
+  70%, 90% {
+    width: 96%;
+  }
+  100% {
+    width: 12%;
+  }
+}
+
+.bpd-floor {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: bpd-rise 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.bpd-blueprint-stroke {
+  stroke-dasharray: 600;
+  animation: bpd-draw-line 7s ease-in-out infinite;
+}
+
+.bpd-crane-trolley {
+  animation: bpd-crane-sway 6s ease-in-out infinite;
+}
+
+.bpd-hoist {
+  animation: bpd-hoist-bob 3.6s ease-in-out infinite;
+}
+
+.bpd-scanline {
+  animation: bpd-scanline 4.5s linear infinite;
+}
+
+.bpd-float {
+  animation: bpd-float 4.2s ease-in-out infinite;
+}
+
+.bpd-float-delayed {
+  animation: bpd-float-delayed 5s ease-in-out infinite;
+}
+
+.bpd-window-glow {
+  animation: bpd-window-glow 3.4s ease-in-out infinite;
+}
+
+.bpd-cloud {
+  animation: bpd-cloud-drift 12s ease-in-out infinite;
+}
+
+.bpd-progress-fill {
+  animation: bpd-progress-bar 8s ease-in-out infinite;
+}
+
+/* Luxury champagne-gold range slider for hero project estimator */
+.bpd-gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+.bpd-gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #C89E63;
+  border: 2px solid #F4F0E8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+.bpd-gold-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.bpd-gold-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #C89E63;
+  border: 2px solid #F4F0E8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Smooth hover-flow sheen & floating elevation for cards/tiles */
+.bpd-hover-flow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+.bpd-hover-flow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(216, 178, 124, 0.16) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.bpd-hover-flow:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px -14px rgba(16, 42, 86, 0.2),
+    0 6px 14px -8px rgba(200, 158, 99, 0.28);
+}
+.bpd-hover-flow:hover::before {
+  transform: translateX(130%);
+}
+
+html.dark .bpd-hover-flow:hover {
+  box-shadow: 0 20px 38px -14px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(216, 178, 124, 0.25);
+}
+
+/* Subtle Ken Burns ambient zoom on active hero photo */
+@keyframes bpd-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+.bpd-ken-burns {
+  animation: bpd-ken-burns 18s ease-in-out infinite;
+}
+
+/* Infinite smooth marquee gliding from LEFT to RIGHT */
+@keyframes bpd-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bpd-marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  animation: bpd-marquee-ltr 38s linear infinite;
+  will-change: transform;
+}
+
+.bpd-marquee-wrapper:hover .bpd-marquee-track-ltr {
+  animation-play-state: paused;
+}
